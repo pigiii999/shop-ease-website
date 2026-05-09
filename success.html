@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEase — Order Confirmed!</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;
+      min-height:100vh;display:flex;flex-direction:column;}
+    nav{background:#111;padding:0 40px;display:flex;justify-content:space-between;
+      align-items:center;height:64px;}
+    .logo{color:white;font-size:22px;font-weight:800;text-decoration:none;}
+
+    .wrap{max-width:580px;margin:60px auto;padding:0 20px;text-align:center;flex:1;}
+
+    .success-circle{width:100px;height:100px;background:#d4edda;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:48px;
+      margin:0 auto 24px;animation:pop .4s ease-out;}
+    @keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+    h1{font-size:30px;font-weight:900;color:#155724;margin-bottom:8px;}
+    .sub{color:#888;font-size:15px;margin-bottom:36px;line-height:1.6;}
+
+    .order-card{background:white;border-radius:16px;padding:28px;
+      box-shadow:0 2px 16px rgba(0,0,0,0.08);margin-bottom:24px;text-align:left;}
+    .oc-title{font-size:14px;font-weight:800;color:#111;margin-bottom:18px;
+      padding-bottom:12px;border-bottom:1.5px solid #f0f0f0;}
+
+    .detail-row{display:flex;justify-content:space-between;font-size:14px;
+      padding:7px 0;border-bottom:1px solid #f8f8f8;}
+    .detail-row:last-child{border-bottom:none;}
+    .dr-label{color:#999;}
+    .dr-value{font-weight:600;color:#111;}
+    .dr-ref{font-family:monospace;color:#1a73e8;font-size:13px;}
+
+    .items-list{margin-top:16px;}
+    .si-row{display:flex;align-items:center;gap:12px;padding:10px 0;
+      border-bottom:1px solid #f8f8f8;}
+    .si-row:last-child{border-bottom:none;}
+    .si-emoji{font-size:26px;width:38px;text-align:center;}
+    .si-name{flex:1;font-size:13px;font-weight:600;}
+    .si-qty{font-size:12px;color:#999;}
+    .si-price{font-size:13px;font-weight:700;color:#111;}
+
+    .btn-shop{display:inline-block;background:#111;color:white;padding:16px 40px;
+      border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;
+      transition:background .2s;margin-right:12px;}
+    .btn-shop:hover{background:#e63946;}
+    .btn-track{display:inline-block;background:white;color:#111;padding:16px 40px;
+      border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;
+      border:2px solid #eee;transition:border-color .2s;}
+    .btn-track:hover{border-color:#111;}
+
+    footer{background:#111;color:#666;text-align:center;padding:24px;font-size:13px;margin-top:40px;}
+    footer span{color:#e63946;}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">ShopEase</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="success-circle">✅</div>
+    <h1>Order Confirmed!</h1>
+    <p class="sub">Thank you for shopping with ShopEase. Your order is being processed and you'll receive a confirmation email shortly.</p>
+
+    <div class="order-card">
+      <p class="oc-title">Transaction Details</p>
+      <div class="detail-row">
+        <span class="dr-label">Reference</span>
+        <span class="dr-value dr-ref" id="ref">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="dr-label">Customer</span>
+        <span class="dr-value" id="cust-name">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="dr-label">Email</span>
+        <span class="dr-value" id="cust-email">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="dr-label">Phone</span>
+        <span class="dr-value" id="cust-phone">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="dr-label">Delivery to</span>
+        <span class="dr-value" id="cust-city">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="dr-label">Amount Paid</span>
+        <span class="dr-value" id="amount">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="dr-label">Payment</span>
+        <span class="dr-value" style="color:#0ea344">✓ Paystack Verified</span>
+      </div>
+      <div class="detail-row">
+        <span class="dr-label">Date & Time</span>
+        <span class="dr-value" id="date">—</span>
+      </div>
+    </div>
+
+    <div class="order-card">
+      <p class="oc-title">Items Ordered</p>
+      <div class="items-list" id="items-list"></div>
+    </div>
+
+    <a href="index.html" class="btn-shop">Continue Shopping</a>
+    <a href="contact.html" class="btn-track">Need Help?</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <span>ShopEase</span>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Read order data saved by checkout.html
+    const order = JSON.parse(localStorage.getItem("shopease_order") || "{}");
+
+    if (!order.reference) {
+      // No order found — redirect to store
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("ref").textContent        = order.reference;
+      document.getElementById("cust-name").textContent  = order.name;
+      document.getElementById("cust-email").textContent = order.email;
+      document.getElementById("cust-phone").textContent = order.phone;
+      document.getElementById("cust-city").textContent  = (order.address ? order.address + ", " : "") + (order.city || "");
+      document.getElementById("amount").textContent     = "KSh " + order.total.toLocaleString();
+      document.getElementById("date").textContent       = order.date;
+
+      // Render items
+      const list = document.getElementById("items-list");
+      (order.items || []).forEach(function(item) {
+        const div = document.createElement("div");
+        div.className = "si-row";
+        div.innerHTML = `
+          <div class="si-emoji">${item.emoji}</div>
+          <div style="flex:1">
+            <div class="si-name">${item.name}</div>
+            <div class="si-qty">Qty: ${item.qty}</div>
+          </div>
+          <div class="si-price">KSh ${(item.price * item.qty).toLocaleString()}</div>`;
+        list.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>

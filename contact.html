@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEase — Contact Us</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#333;}
+    nav{background:#111;padding:0 40px;display:flex;justify-content:space-between;align-items:center;height:64px;}
+    .logo{color:white;font-size:22px;font-weight:800;letter-spacing:1px;text-decoration:none;}
+    .nav-links a{color:#ccc;text-decoration:none;margin-left:28px;font-size:14px;}
+    .nav-links a:hover{color:white;}
+    .nav-links a.active{color:#e63946;font-weight:600;}
+
+    .page-hero{background:linear-gradient(135deg,#111,#2d2d2d);color:white;padding:80px 40px;text-align:center;}
+    .page-hero h1{font-size:44px;font-weight:900;margin-bottom:12px;}
+    .page-hero p{color:#bbb;font-size:17px;}
+
+    .content{max-width:1000px;margin:60px auto;padding:0 40px;
+      display:grid;grid-template-columns:1fr 1.4fr;gap:48px;}
+
+    /* Contact info */
+    .info-col h2{font-size:22px;font-weight:800;margin-bottom:24px;}
+    .info-item{display:flex;gap:16px;margin-bottom:28px;align-items:flex-start;}
+    .info-icon{width:46px;height:46px;background:#e63946;color:white;border-radius:11px;
+      display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+    .info-label{font-weight:700;font-size:14px;margin-bottom:4px;color:#111;}
+    .info-val{color:#777;font-size:14px;line-height:1.5;}
+
+    .social-links{display:flex;gap:12px;margin-top:32px;}
+    .social-btn{width:42px;height:42px;border-radius:10px;background:#111;color:white;
+      display:flex;align-items:center;justify-content:center;font-size:18px;
+      text-decoration:none;transition:background .2s;}
+    .social-btn:hover{background:#e63946;}
+
+    /* Form */
+    .form-col{background:white;border-radius:16px;padding:32px;box-shadow:0 2px 16px rgba(0,0,0,0.08);}
+    .form-col h2{font-size:22px;font-weight:800;margin-bottom:24px;}
+    .form-group{margin-bottom:18px;}
+    .form-group label{display:block;font-size:11px;font-weight:700;color:#888;
+      text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;}
+    .form-group input,.form-group textarea,.form-group select{
+      width:100%;padding:13px 14px;border:1.5px solid #e5e5e5;border-radius:9px;
+      font-size:14px;font-family:inherit;color:#111;transition:border-color .2s,box-shadow .2s;}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+      outline:none;border-color:#e63946;box-shadow:0 0 0 3px rgba(230,57,70,0.1);}
+    .form-group textarea{height:120px;resize:vertical;}
+    .field-err{color:#e63946;font-size:12px;margin-top:5px;display:none;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+    .submit-btn{width:100%;background:#e63946;color:white;border:none;
+      padding:15px;border-radius:10px;font-size:16px;font-weight:700;
+      cursor:pointer;transition:background .2s;}
+    .submit-btn:hover{background:#c1121f;}
+
+    .success-msg{display:none;background:#d4edda;color:#155724;border:1px solid #c3e6cb;
+      border-radius:10px;padding:16px;margin-top:18px;font-size:14px;text-align:center;}
+
+    /* FAQ */
+    .faq{max-width:1000px;margin:0 auto 60px;padding:0 40px;}
+    .faq h2{font-size:26px;font-weight:800;margin-bottom:28px;text-align:center;}
+    .faq-item{background:white;border-radius:12px;margin-bottom:12px;
+      box-shadow:0 1px 8px rgba(0,0,0,0.06);overflow:hidden;}
+    .faq-q{padding:18px 22px;font-size:15px;font-weight:600;cursor:pointer;
+      display:flex;justify-content:space-between;align-items:center;}
+    .faq-q:hover{background:#fafafa;}
+    .faq-a{padding:0 22px;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;
+      font-size:14px;color:#666;line-height:1.7;}
+    .faq-item.open .faq-a{max-height:200px;padding:0 22px 18px;}
+    .faq-arrow{transition:transform .3s;}
+    .faq-item.open .faq-arrow{transform:rotate(180deg);}
+
+    footer{background:#111;color:#666;text-align:center;padding:28px;font-size:13px;}
+    footer span{color:#e63946;}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">ShopEase</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <h1>Get in Touch</h1>
+    <p>We're here to help. Always.</p>
+  </div>
+
+  <div class="content">
+    <!-- Left: Info -->
+    <div class="info-col">
+      <h2>Contact Information</h2>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <p class="info-label">Address</p>
+          <p class="info-val">Kimathi Street, Nairobi CBD<br>Kenya, 00100</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <p class="info-label">Phone</p>
+          <p class="info-val">+254 700 000 000<br>Mon–Sat, 8am–7pm</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div>
+          <p class="info-label">Email</p>
+          <p class="info-val">hello@shopease.co.ke<br>Reply within 2 hours</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">💬</div>
+        <div>
+          <p class="info-label">WhatsApp</p>
+          <p class="info-val">+254 700 000 000<br>Fastest response channel</p>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">📸</a>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="form-col">
+      <h2>Send Us a Message</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="cf-fname" placeholder="John"/>
+          <p class="field-err" id="err-cf-fname">Required.</p>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="cf-lname" placeholder="Kamau"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="cf-email" placeholder="john@email.com"/>
+        <p class="field-err" id="err-cf-email">Enter a valid email.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="cf-subject">
+          <option value="">Select a subject...</option>
+          <option>Order Enquiry</option>
+          <option>Returns & Refunds</option>
+          <option>Product Question</option>
+          <option>Delivery Issue</option>
+          <option>Partnership</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="cf-message" placeholder="Write your message here..."></textarea>
+        <p class="field-err" id="err-cf-msg">Please enter a message.</p>
+      </div>
+
+      <button class="submit-btn" onclick="sendMessage()">Send Message →</button>
+      <div class="success-msg" id="cf-success">
+        ✅ Message sent! We'll get back to you within 2 hours.
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        How long does delivery take? <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Nairobi: same-day if ordered before 2pm. Mombasa, Kisumu, Nakuru: 1–2 days. All other counties: 2–3 business days.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What payment methods do you accept? <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a">We accept M-PESA, M-PESA Till, Airtel Money, Visa, and Mastercard — all secured by Paystack with 3D Secure verification.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I return a product? <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Yes! We offer 30-day hassle-free returns on all products. Just contact us and we'll arrange a pickup or drop-off point near you.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Is my payment information safe? <span class="faq-arrow">▾</span>
+      </div>
+      <div class="faq-a">Absolutely. We never store your card details. All payments go directly through Paystack, which is PCI DSS Level 1 compliant — the highest level of payment security.</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <span>ShopEase</span>. All rights reserved. · Nairobi, Kenya</p>
+  </footer>
+
+  <script>
+    function sendMessage() {
+      document.querySelectorAll(".field-err").forEach(e => e.style.display = "none");
+      let ok = true;
+      if (!document.getElementById("cf-fname").value.trim()) {
+        document.getElementById("err-cf-fname").style.display = "block"; ok = false;
+      }
+      const email = document.getElementById("cf-email").value.trim();
+      if (!email || !email.includes("@")) {
+        document.getElementById("err-cf-email").style.display = "block"; ok = false;
+      }
+      if (!document.getElementById("cf-message").value.trim()) {
+        document.getElementById("err-cf-msg").style.display = "block"; ok = false;
+      }
+      if (ok) {
+        document.getElementById("cf-success").style.display = "block";
+        ["cf-fname","cf-lname","cf-email","cf-message"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("cf-subject").value = "";
+      }
+    }
+
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle("open");
+    }
+  </script>
+</body>
+</html>
